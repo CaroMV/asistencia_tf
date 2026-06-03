@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% block titulo %}Registrar alumno{% endblock %}
+
+{% block contenido %}
+<h3>Registrar nuevo alumno</h3>
+
+<!--
+  enctype="multipart/form-data" es obligatorio cuando el
+  formulario incluye un campo de archivo (la foto).
+-->
+<form method="POST"
+      action="{{ url_for('registrar_alumno') }}"
+      enctype="multipart/form-data">
+
+  <p>
+    <label>Nombre:<br>
+      <input type="text" name="nombre" required>
+    </label>
+  </p>
+  <p>
+    <label>Apellido:<br>
+      <input type="text" name="apellido" required>
+    </label>
+  </p>
+  <p>
+    <label>RUT:<br>
+      <input type="text" name="rut" placeholder="12345678-9" required>
+    </label>
+  </p>
+  <p>
+    <label>Curso:<br>
+      <select name="curso" required>
+        <option value="">— Elige —</option>
+        <option value="1A">1° Medio A</option>
+        <option value="1B">1° Medio B</option>
+        <option value="2A">2° Medio A</option>
+        <option value="2B">2° Medio B</option>
+        <option value="3A">3° Medio A</option>
+        <option value="3B">3° Medio B</option>
+        <option value="4A">4° Medio A</option>
+        <option value="4B">4° Medio B</option>
+      </select>
+    </label>
+  </p>
+  <p>
+    <label>Foto del rostro (JPG o PNG):<br>
+      <input type="file" name="foto" accept=".jpg,.jpeg,.png">
+    </label>
+    <br>
+    <small>
+      La foto se guardará como <code>imagenes_conocidas/{id}.jpg</code>.
+      Debe mostrar el rostro de frente con buena iluminación.
+    </small>
+  </p>
+
+  <button type="submit">Registrar</button>
+  <a href="{{ url_for('alumnos') }}">Cancelar</a>
+
+</form>
+{% endblock %}

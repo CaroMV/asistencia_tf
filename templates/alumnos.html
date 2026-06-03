@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block titulo %}Alumnos{% endblock %}
+
+{% block contenido %}
+<h3>Alumnos registrados ({{ alumnos|length }})</h3>
+
+<a href="{{ url_for('registrar_alumno') }}">[ + Registrar nuevo alumno ]</a>
+
+<br><br>
+
+{% if alumnos %}
+  <table border="1" cellpadding="6">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Apellido</th>
+        <th>Nombre</th>
+        <th>RUT</th>
+        <th>Curso</th>
+        <th>Foto</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for a in alumnos %}
+      <tr>
+        <td>{{ a.id }}</td>
+        <td>{{ a.apellido }}</td>
+        <td>{{ a.nombre }}</td>
+        <td>{{ a.rut }}</td>
+        <td>{{ a.curso }}</td>
+        <td>{% if a.foto_path %}Sí{% else %}No{% endif %}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+{% else %}
+  <p>No hay alumnos registrados aún.</p>
+{% endif %}
+
+{% endblock %}

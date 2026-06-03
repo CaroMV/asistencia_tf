@@ -1,0 +1,18 @@
+[[source]]
+url = "https://pypi.org/simple"
+verify_ssl = true
+name = "pypi"
+
+[packages]
+flask = "*"
+pymysql = "*"
+deepface = "*"
+numpy = "*"
+opencv-python = "*"
+werkzeug = "*"
+tf-keras = "*"
+
+[dev-packages]
+
+[requires]
+python_version = "3.11"

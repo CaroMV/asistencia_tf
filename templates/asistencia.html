@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block titulo %}Asistencia{% endblock %}
+
+{% block contenido %}
+<h3>Reporte de asistencia — {{ fecha }}</h3>
+
+<!-- Filtro por fecha: envía GET /asistencia?fecha=YYYY-MM-DD -->
+<form method="GET" action="{{ url_for('asistencia') }}">
+  <label>Fecha:
+    <input type="date" name="fecha" value="{{ fecha }}">
+  </label>
+  <button type="submit">Filtrar</button>
+</form>
+
+<br>
+
+{% if registros %}
+  <p>Total registros: <b>{{ registros|length }}</b></p>
+
+  <table border="1" cellpadding="6">
+    <thead>
+      <tr>
+        <th>Hora</th>
+        <th>Apellido</th>
+        <th>Nombre</th>
+        <th>Curso</th>
+        <th>Estado</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for r in registros %}
+      <tr>
+        <td>{{ r.hora }}</td>
+        <td>{{ r.apellido }}</td>
+        <td>{{ r.nombre }}</td>
+        <td>{{ r.curso }}</td>
+        <td>{{ r.estado }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+{% else %}
+  <p>No hay registros para el día {{ fecha }}.</p>
+{% endif %}
+
+{% endblock %}

@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+{% block titulo %}Cámara{% endblock %}
+
+{% block contenido %}
+<h3>Marcar asistencia</h3>
+
+<p>Mira a la cámara y presiona el botón.</p>
+
+<!-- La cámara se muestra en este elemento video -->
+<video id="video" width="400" height="300" autoplay></video>
+
+<!-- Canvas oculto donde copiamos el frame para enviarlo -->
+<canvas id="canvas" width="400" height="300" style="display:none;"></canvas>
+
+<br>
+<button onclick="capturar()">📸 Registrar asistencia</button>
+
+<!-- Aquí aparece el resultado después del reconocimiento -->
+<p id="resultado"></p>
+
+<script>
+// 1. Pedir permiso a la cámara y mostrar el video
+const video  = document.getElementById("video");
+const canvas = document.getElementById("canvas");
+
+//Usar asincronía
+navigator.mediaDevices.getUserMedia({ video: true })
+  .then(function(stream) {
+    video.srcObject = stream;
+  })
+  .catch(function(err) {
+    document.getElementById("resultado").textContent = "Error con la cámara: " + err;
+  });
+
+// 2. Capturar un frame y enviarlo al servidor
+function capturar() {
+  // Copiar el frame actual del video al canvas
+  canvas.getContext("2d").drawImage(video, 0, 0, 400, 300);
+
+  // Convertir el canvas a base64 (imagen comprimida como JPEG)
+  const imagenBase64 = canvas.toDataURL("image/jpeg");
+
+  document.getElementById("resultado").textContent = "Procesando...";
+
+  // Enviar al servidor con fetch (petición AJAX a POST /reconocer)
+  fetch("/reconocer", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ imagen: imagenBase64 })
+  })
+  .then(function(respuesta) { return respuesta.json(); })
+  .then(function(datos) {
+    if (!datos.ok) {
+      document.getElementById("resultado").textContent = "❌ " + datos.mensaje;
+      return;
+    }
+    if (datos.ya_registrado) {
+      document.getElementById("resultado").textContent = "⚠ " + datos.nombre + " — ya registrado hoy";
+      return;
+    }
+    document.getElementById("resultado").textContent =
+      "✅ " + datos.nombre + " | " + datos.curso + " | " + datos.hora + " | " + datos.estado;
+  })
+  .catch(function(err) {
+    document.getElementById("resultado").textContent = "Error de red: " + err;
+  });
+}
+</script>
+{% endblock %}
